@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam Result</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; padding: 30px; text-align: center; }
+        .result-box { background: white; padding: 40px; margin: 30px auto; max-width: 500px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        .score { font-size: 48px; color: #28a745; margin: 20px 0; }
+        a { display: inline-block; margin-top: 20px; background: #007bff; color: white; padding: 10px 20px; border-radius: 4px; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="result-box">
+        <h1>✅ Exam Submitted</h1>
+        <p>Student: <strong>{{ student_name }}</strong></p>
+        <p>Exam: <strong>{{ exam.title }}</strong></p>
+        <div class="score">{{ score }} / {{ total }}</div>
+        <p>Your result has been recorded.</p>
+        <a href="{% url 'exam_list' %}">Back to Exams</a>
+    </div>
+</body>
+</html>

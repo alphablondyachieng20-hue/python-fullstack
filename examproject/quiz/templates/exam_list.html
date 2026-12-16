@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Exams</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; padding: 30px; }
+        h1 { color: #333; }
+        .exam-card { background: white; padding: 20px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        a.btn { display: inline-block; background: #007bff; color: white; padding: 8px 16px; border-radius: 4px; text-decoration: none; }
+        a.btn:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>📚 Available Exams</h1>
+
+    {% for exam in exams %}
+        <div class="exam-card">
+            <h2>{{ exam.title }}</h2>
+            <p>{{ exam.description }}</p>
+            <p><strong>{{ exam.questions.count }}</strong> questions</p>
+            <a href="{% url 'take_exam' exam.id %}" class="btn">Start Exam</a>
+        </div>
+    {% empty %}
+        <p>No exams available yet.</p>
+    {% endfor %}
+</body>
+</html>
