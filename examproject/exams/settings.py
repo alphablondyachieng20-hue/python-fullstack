@@ -78,7 +78,7 @@ WSGI_APPLICATION = 'exams.wsgi.application'
 
 DATABASES = {
     'default': dj_database_url.config(
-        default='postgres://postgres:password123@localhost:5432/exam_db'
+        default='postgresql://exam_db_h0ur_user:73veCn9AS9QmDdAcB3ftqbQerpy01X9m@dpg-dclsrpi9lscs73cvlj0g-a/exam_db_h0ur'
     )
 }
 
