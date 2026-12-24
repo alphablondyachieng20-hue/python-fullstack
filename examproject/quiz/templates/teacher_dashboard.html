@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; padding: 30px; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #007bff; color: white; }
+        tr:hover { background: #f9f9f9; }
+        .score { font-weight: bold; color: #28a745; }
+        .empty { background: white; padding: 30px; border-radius: 8px; }
+        a.btn { display: inline-block; margin-bottom: 20px; background: #28a745; color: white; padding: 10px 20px; border-radius: 4px; text-decoration: none; }
+        a.btn:hover { background: #1e7e34; }
+    </style>
+</head>
+<body>
+    <h1>📊 Teacher Results Dashboard</h1>
+
+    <a href="{% url 'upload_questions_csv' %}" class="btn">+ Upload Questions CSV</a>
+
+    {% if results %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Exam</th>
+                    <th>Score</th>
+                    <th>Date Submitted</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in results %}
+                    <tr>
+                        <td>{{ r.student_name }}</td>
+                        <td>{{ r.exam.title }}</td>
+                        <td class="score">{{ r.score }} / {{ r.total }}</td>
+                        <td>{{ r.submitted_at|date:"M d, Y H:i" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="empty">
+            <p>No results yet. Students need to take an exam first.</p>
+        </div>
+    {% endif %}
+</body>
+</html>

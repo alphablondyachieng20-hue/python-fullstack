@@ -74,3 +74,11 @@ def upload_questions_csv(request):
         })
     
     return render(request, 'upload_csv.html', {'exams': Exam.objects.all()})
+@staff_member_required
+def teacher_dashboard(request):
+    results = Result.objects.all().order_by('-submitted_at')
+    exams = Exam.objects.all()
+    return render(request, 'teacher_dashboard.html', {
+        'results': results,
+        'exams': exams,
+    })
