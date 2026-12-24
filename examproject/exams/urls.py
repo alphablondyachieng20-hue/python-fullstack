@@ -6,4 +6,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.exam_list, name='exam_list'),
     path('exam/<int:exam_id>/', views.take_exam, name='take_exam'),
+    path('upload-questions/', views.upload_questions_csv, name='upload_questions_csv'),
 ]

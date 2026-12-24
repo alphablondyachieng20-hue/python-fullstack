@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Questions CSV</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; padding: 30px; }
+        h1 { color: #333; }
+        .box { background: white; padding: 25px; border-radius: 8px; max-width: 600px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        label { display: block; margin: 10px 0 5px; font-weight: bold; }
+        select, input[type="file"] { padding: 8px; width: 100%; border: 1px solid #ccc; border-radius: 4px; margin-bottom: 10px; }
+        button { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+        .error { color: #dc3545; font-weight: bold; }
+        .success { color: #28a745; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Upload Questions from CSV</h1>
+    <div class="box">
+        {% if error %}<p class="error">{{ error }}</p>{% endif %}
+        {% if success %}<p class="success">{{ success }}</p>{% endif %}
+        
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label for="exam_id">Select Exam:</label>
+            <select name="exam_id" required>
+                <option value="">-- Choose an exam --</option>
+                {% for exam in exams %}
+                    <option value="{{ exam.id }}">{{ exam.title }}</option>
+                {% endfor %}
+            </select>
+            
+            <label for="csv_file">Upload CSV file:</label>
+            <input type="file" name="csv_file" accept=".csv" required>
+            
+            <button type="submit">Upload Questions</button>
+        </form>
+        
+        <p style="margin-top: 20px; color: #555;">
+            <strong>CSV Format (header row required):</strong><br>
+            <code>text,option_a,option_b,option_c,option_d,correct_answer</code>
+        </p>
+    </div>
+</body>
+</html>
